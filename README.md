@@ -1,7 +1,5 @@
 # ⚡ SkillBazar — Complete Freelance Marketplace
 
-Pakistan's #1 Freelance Platform — Full Stack Project
-
 ## Tech Stack
 - **Frontend**: React 18, Axios, Socket.io-client
 - **Backend**: Node.js, Express.js, MongoDB, Socket.io
