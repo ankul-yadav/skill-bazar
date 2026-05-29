@@ -1,0 +1,60 @@
+version: '3.9'
+
+# Development override — hot reload, exposed ports
+services:
+
+  mongodb:
+    image: mongo:7
+    container_name: skillbazar_mongo_dev
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_dev_data:/data/db
+    networks:
+      - skillbazar_dev
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: skillbazar_backend_dev
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - uploads_dev:/app/uploads
+    ports:
+      - "5000:5000"
+    command: npx nodemon server.js
+    networks:
+      - skillbazar_dev
+
+  frontend:
+    image: node:18-alpine
+    container_name: skillbazar_frontend_dev
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+      - REACT_APP_SOCKET_URL=http://localhost:5000
+      - CHOKIDAR_USEPOLLING=true
+    command: sh -c "npm install && npm start"
+    networks:
+      - skillbazar_dev
+
+volumes:
+  mongo_dev_data:
+  uploads_dev:
+
+networks:
+  skillbazar_dev:
+    driver: bridge

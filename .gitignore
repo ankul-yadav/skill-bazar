@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files
+.env
+.env.production
+backend/.env
+backend/.env.production
+frontend/.env
+frontend/.env.production
+
+# Build output
+frontend/build/
+
+# Uploads (don't commit user files)
+backend/uploads/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PM2
+.pm2/
